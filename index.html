@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1e1b4b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ARJUN GROUP — Staff Order (Market Staff)</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#f1f5f9;color:#0f172a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.4;-webkit-tap-highlight-color:transparent}
+body{padding-bottom:76px;min-height:100vh}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+.topbar{position:sticky;top:0;z-index:30;background:#1e1b4b;color:#fff;padding:10px 12px calc(10px);box-shadow:0 2px 8px rgba(15,23,42,.22)}
+.topbar-row{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:680px;margin:0 auto}
+.brand{min-width:0}
+.brand-name{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:11px;color:#c7d2fe;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
+.top-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.status-pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#065f46;color:#d1fae5}
+.status-pill.offline{background:#92400e;color:#fef3c7}
+.status-pill.syncing{background:#3730a3;color:#e0e7ff}
+.dot{width:6px;height:6px;border-radius:50%;background:#34d399}
+.status-pill.offline .dot{background:#fbbf24}
+.status-pill.syncing .dot{background:#a5b4fc;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.icon-btn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;height:32px;padding:0 10px;font-size:12px;font-weight:700;cursor:pointer}
+.icon-btn:active{transform:scale(.96)}
+.container{max-width:680px;margin:0 auto;padding:12px}
+.banner{border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:12px;line-height:1.45;border:1px solid}
+.banner-info{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+.banner-warn{background:#fffbeb;border-color:#fde68a;color:#92400e;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.banner-danger{background:#fef2f2;border-color:#fecaca;color:#991b1b;font-weight:700}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card-title{font-size:13px;font-weight:800;color:#1e293b;margin:0 0 8px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.field-label{display:block;font-size:11.5px;font-weight:700;color:#475569;margin-bottom:4px}
+.input,.select,.textarea{width:100%;border:1px solid #cbd5e1;border-radius:8px;background:#fff;padding:9px 10px;font-size:14px;outline:none}
+.input:focus,.select:focus,.textarea:focus{border-color:#4338ca;box-shadow:0 0 0 2px rgba(67,56,202,.15)}
+.textarea{resize:vertical;min-height:60px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;border:1px solid transparent;padding:9px 13px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn-primary{background:#312e81;color:#fff}
+.btn-success{background:#047857;color:#fff}
+.btn-outline{background:#fff;border-color:#cbd5e1;color:#1e293b}
+.btn-soft{background:#eef2ff;color:#312e81;border-color:#c7d2fe}
+.btn-amber{background:#d97706;color:#fff}
+.btn-danger-outline{background:#fff;border-color:#fecaca;color:#b91c1c;padding:4px 8px;font-size:11.5px}
+.btn-block{width:100%;padding:12px 14px;font-size:14.5px}
+.btn-sm{padding:6px 10px;font-size:12px;border-radius:7px}
+.row{display:flex;align-items:center;gap:8px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.due-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.due-dr{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.due-cr{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+.due-zero{background:#f1f5f9;color:#475569;border:1px solid #e2e8f0}
+.due-box{margin-top:8px;border-radius:9px;padding:9px 10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:12px}
+.due-box.dr{background:#fef2f2;border-color:#fecaca}
+.due-box.cr{background:#ecfdf5;border-color:#a7f3d0}
+.line-item{border:1px solid #e2e8f0;border-radius:10px;padding:9px;margin-bottom:8px;background:#f8fafc}
+.line-name{font-size:13px;font-weight:700;color:#0f172a;margin-bottom:6px;display:flex;justify-content:space-between;gap:6px;align-items:flex-start}
+.line-grid{display:grid;grid-template-columns:1.1fr 1fr .8fr;gap:6px;align-items:end}
+.qty-wrap{display:flex;align-items:center;border:1px solid #cbd5e1;border-radius:7px;overflow:hidden;background:#fff}
+.qty-wrap button{width:28px;height:32px;border:none;background:#f1f5f9;font-size:16px;font-weight:800;cursor:pointer;color:#0f172a}
+.qty-wrap input{width:100%;min-width:34px;border:none;text-align:center;height:32px;padding:0 2px;font-size:13px;font-weight:700;outline:none}
+.mini-input{width:100%;height:32px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;padding:0 6px;font-size:12.5px;text-align:right;outline:none}
+.mini-lbl{display:block;font-size:10px;font-weight:700;color:#64748b;margin-bottom:2px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px 6px;font-size:12.5px;font-weight:700;cursor:pointer;color:#334155}
+.seg button.active{background:#312e81;color:#fff;border-color:#312e81}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;cursor:pointer}
+.chip.active{background:#1e1b4b;color:#fff;border-color:#1e1b4b}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.sum-card{border-radius:10px;padding:10px;border:1px solid}
+.sum-dr{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+.sum-cr{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+.sum-lbl{font-size:10.5px;font-weight:700;text-transform:uppercase;opacity:.85}
+.sum-val{font-size:16px;font-weight:800;margin-top:2px}
+.party-row,.order-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 11px;margin-bottom:8px;cursor:pointer}
+.party-row:active{background:#f8fafc}
+.party-name{font-size:13.5px;font-weight:800;color:#0f172a}
+.muted{font-size:11.5px;color:#64748b}
+.totals{border-top:1px dashed #cbd5e1;margin-top:8px;padding-top:8px;font-size:13px}
+.totals-row{display:flex;justify-content:space-between;padding:2px 0}
+.totals-grand{font-size:16px;font-weight:900;color:#1e1b4b;border-top:1px solid #e2e8f0;margin-top:4px;padding-top:6px}
+.badge{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px}
+.badge-pending{background:#fef3c7;color:#92400e}
+.badge-billed{background:#d1fae5;color:#065f46}
+.badge-queued{background:#e0e7ff;color:#3730a3}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:35;background:#fff;border-top:1px solid #cbd5e1;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 10px rgba(15,23,42,.08)}
+.bottom-nav-inner{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.nav-btn{border:none;background:transparent;border-radius:9px;padding:6px 4px;font-size:11.5px;font-weight:700;color:#475569;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav-btn.active{background:#eef2ff;color:#312e81}
+.nav-ico{font-size:16px;line-height:1}
+.modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;padding:10px}
+.modal-sheet{background:#fff;width:100%;max-width:640px;max-height:85vh;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 45px rgba(15,23,42,.35)}
+.modal-head{padding:12px 14px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.modal-title{font-size:14.5px;font-weight:800;color:#0f172a}
+.modal-body{padding:10px 14px;overflow-y:auto;flex:1}
+.pick-row{padding:10px;border:1px solid #e2e8f0;border-radius:9px;margin-bottom:7px;cursor:pointer;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pick-row:active{background:#eef2ff}
+.toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:80;max-width:92vw;padding:9px 14px;border-radius:10px;font-size:12.5px;font-weight:700;color:#fff;background:#0f172a;box-shadow:0 8px 24px rgba(15,23,42,.28);text-align:center}
+.toast.success{background:#065f46}
+.toast.error{background:#991b1b}
+.toast.info{background:#312e81}
+.empty{text-align:center;color:#64748b;padding:24px 12px;font-size:13px;border:1px dashed #cbd5e1;border-radius:10px;background:#f8fafc}
+.gps-box{border:1px solid #cbd5e1;border-radius:9px;padding:8px 10px;background:#f8fafc;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hidden{display:none!important}
+.tx-row{border-bottom:1px solid #e2e8f0;padding:8px 0;font-size:12px}
+.tx-row:last-child{border-bottom:none}
+.footer-note{text-align:center;font-size:10.5px;color:#64748b;margin:14px 0 6px}
+.check-line{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#334155;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="brand">
+      <div class="brand-name" id="hdrCompany">ARJUN GROUP</div>
+      <div class="brand-sub">
+        <span id="hdrStaff">Market Staff</span>
+        <span>·</span>
+        <span class="mono" id="hdrSyncId"></span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="status-pill syncing" id="statusPill"><span class="dot"></span><span id="statusText">SYNC</span></span>
+      <button type="button" class="icon-btn" id="btnRefresh" title="Refresh">↻ Sync</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="banner banner-info" id="zeroGmailBanner">
+    <strong>Gmail बिना नै चल्छ!</strong> यो Standalone Staff App हो — NTC/Ncell 4G/5G वा WiFi बाट हालेको अर्डर सिधै अफिस कम्प्युटरमा पुग्छ।
+  </div>
+  <div class="banner banner-danger hidden" id="blockedBanner">
+    यो Staff ID अफिसबाट बन्द (Paused) गरिएको छ। अर्डर पठाउन अफिसमा सम्पर्क गर्नुहोस्।
+  </div>
+  <div class="banner banner-warn hidden" id="queueBanner">
+    <span id="queueText"></span>
+    <button type="button" class="btn btn-amber btn-sm" id="btnFlushQueue">अहिले पठाउनुहोस्</button>
+  </div>
+
+  <!-- TAB 1: NEW ORDER -->
+  <section id="tabOrder">
+    <form id="orderForm">
+      <div class="card">
+        <div class="card-title">
+          <span>१. ग्राहक / पार्टी (Customer)</span>
+          <button type="button" class="btn btn-soft btn-sm" id="btnOpenPartyPicker">🔍 पार्टी छान्नुहोस्</button>
+        </div>
+        <input class="input" id="partyInput" placeholder="पार्टीको नाम लेख्नुहोस् वा माथिबाट छान्नुहोस्..." autocomplete="off">
+        <div class="due-box hidden" id="selectedPartyDue"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>२. सामानहरू (Products)</span>
+          <button type="button" class="btn btn-primary btn-sm" id="btnOpenItemPicker">+ सामान थप्नुहोस्</button>
+        </div>
+        <div id="draftLinesWrap">
+          <div class="empty">अहिलेसम्म कुनै सामान थपिएको छैन। माथि <strong>"+ सामान थप्नुहोस्"</strong> थिच्नुहोस्।</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>३. भुक्तानी, VAT र स्थान (GPS)</span></div>
+        <label class="field-label">अर्डरको प्रकार (Payment Mode)</label>
+        <div class="seg" style="margin-bottom:10px">
+          <button type="button" class="mode-btn active" data-mode="Credit">उधारो (Credit)</button>
+          <button type="button" class="mode-btn" data-mode="Cash">नगद (Cash)</button>
+          <button type="button" class="mode-btn" data-mode="Bank">QR / Bank</button>
+        </div>
+
+        <div class="between" style="margin-bottom:10px">
+          <label class="check-line">
+            <input type="checkbox" id="chkVat" checked>
+            <span id="vatLabel">VAT 13% जोड्ने</span>
+          </label>
+          <span class="muted" id="lastSyncText"></span>
+        </div>
+
+        <div class="gps-box" style="margin-bottom:10px">
+          <div id="gpsStatusText" class="muted">📍 GPS स्थान (ऐच्छिक / Optional)</div>
+          <button type="button" class="btn btn-outline btn-sm" id="btnCaptureGps">📍 GPS लिनुहोस्</button>
+        </div>
+
+        <label class="field-label" for="orderNotes">कैफियत / Note (ऐच्छिक)</label>
+        <textarea class="textarea" id="orderNotes" placeholder="डेलिभरी समय, ठेगाना वा विशेष जानकारी..."></textarea>
+
+        <div class="totals">
+          <div class="totals-row"><span>जम्मा (Subtotal)</span><span class="num" id="totSub">Rs. 0.00</span></div>
+          <div class="totals-row"><span>छुट (Discount)</span><span class="num" id="totDisc">Rs. 0.00</span></div>
+          <div class="totals-row"><span id="totVatLbl">VAT (13%)</span><span class="num" id="totVat">Rs. 0.00</span></div>
+          <div class="totals-row totals-grand"><span>कुल रकम (Grand Total)</span><span class="num" id="totGrand">Rs. 0.00</span></div>
+        </div>
+
+        <button type="submit" class="btn btn-success btn-block" id="btnSubmitOrder" style="margin-top:12px">
+          ✓ अर्डर पठाउनुहोस् → Office PC
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- TAB 2: PARTY UDHARO / DUES -->
+  <section id="tabDues" class="hidden">
+    <div class="summary-grid">
+      <div class="sum-card sum-dr">
+        <div class="sum-lbl">लिनु पर्ने (Receivable Dr)</div>
+        <div class="sum-val num" id="sumReceivable">Rs. 0.00</div>
+      </div>
+      <div class="sum-card sum-cr">
+        <div class="sum-lbl">तिर्नु पर्ने (Payable Cr)</div>
+        <div class="sum-val num" id="sumPayable">Rs. 0.00</div>
+      </div>
+    </div>
+    <div class="card">
+      <input class="input" id="dueSearch" placeholder="पार्टी नाम, फोन वा ठेगाना खोज्नुहोस्..." style="margin-bottom:8px">
+      <div class="chips" id="dueFilters">
+        <button type="button" class="chip active" data-filter="with_due">उधारो बाँकी मात्र</button>
+        <button type="button" class="chip" data-filter="customer">Customer</button>
+        <button type="button" class="chip" data-filter="supplier">Supplier</button>
+        <button type="button" class="chip" data-filter="all">सबै</button>
+      </div>
+    </div>
+    <div id="duesList"></div>
+  </section>
+
+  <!-- TAB 3: MY ORDERS -->
+  <section id="tabOrders" class="hidden">
+    <div class="card between" style="flex-wrap:wrap">
+      <div class="chips" id="orderFilters" style="margin-bottom:0">
+        <button type="button" class="chip active" data-filter="all">सबै</button>
+        <button type="button" class="chip" data-filter="pending">Pending</button>
+        <button type="button" class="chip" data-filter="billed">Billed (ASB)</button>
+      </div>
+      <span class="muted" id="orderCountText">0 orders</span>
+    </div>
+    <div id="ordersList"></div>
+  </section>
+
+  <div class="footer-note">AA Accounting Standalone Staff App · Zero Gmail Required · Direct Cloud Sync</div>
+</main>
+
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button type="button" class="nav-btn active" data-tab="order">
+      <span class="nav-ico">🛒</span><span>अर्डर</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="dues">
+      <span class="nav-ico">📒</span><span>उधारो</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="orders">
+      <span class="nav-ico">📋</span><span>मेरा अर्डर</span>
+    </button>
+  </div>
+</nav>
+
+<div id="modalRoot"></div>
+<div id="toastRoot" class="hidden toast"></div>
+
+<script>
+(function(){
+"use strict";
+var CFG = {"projectId":"gen-lang-client-0709112683","firestoreDatabaseId":"ai-studio-3d582946-a8ac-4c91-86a3-7fa0bdad422b","apiKey":"AIzaSyC_1-QAxvgw91p8rVlGHmHb7fQvXjV2mk8","roomId":"sr_99270ddcc344884b152ac0c76a6600118b648c27","syncId":"ARJUN-CQHY-3D2W","companyName":"ARJUN GROUP","vatRate":13,"staffName":"Market Staff","staffCode":"","staffDocId":"","generatedAtIso":"2026-12-26T14:41:49.805Z"};
+// Allow ONE single free-hosted index.html (Netlify Drop / GitHub Pages / Cloudflare Pages)
+// to serve ALL Staff IDs (STF-01..STF-10) via personalized #staff=... or ?staff=... QR links!
+(function applyUrlStaffOverride(){
+  try {
+    var search = window.location.search || "";
+    var hash = window.location.hash || "";
+    var params = new URLSearchParams(search);
+    var m = hash.match(/staff=([A-Za-z0-9\-_]+)/);
+    var token = (m && m[1]) || params.get("staff") || "";
+    if (token) {
+      var b64 = token.replace(/-/g, "+").replace(/_/g, "/");
+      var pad = b64.length % 4 === 0 ? "" : "=".repeat(4 - (b64.length % 4));
+      var bin = atob(b64 + pad);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var json = new TextDecoder().decode(bytes);
+      var d = JSON.parse(json);
+      if (d && typeof d === "object") {
+        if (d.n) CFG.staffName = String(d.n).trim().slice(0, 80);
+        if (d.sc) CFG.staffCode = String(d.sc).trim().toUpperCase().slice(0, 24);
+        if (d.id) CFG.staffDocId = String(d.id).trim().slice(0, 128);
+        if (d.c) CFG.companyName = String(d.c).trim().slice(0, 120);
+      }
+    } else {
+      if (params.get("name") || params.get("n")) CFG.staffName = String(params.get("name") || params.get("n")).trim().slice(0, 80);
+      if (params.get("sc")) CFG.staffCode = String(params.get("sc")).trim().toUpperCase().slice(0, 24);
+      if (params.get("id")) CFG.staffDocId = String(params.get("id")).trim().slice(0, 128);
+      if (params.get("company") || params.get("c")) CFG.companyName = String(params.get("company") || params.get("c")).trim().slice(0, 120);
+    }
+  } catch(e) {}
+})();
+var BASE = "https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(CFG.projectId)
+  + "/databases/" + encodeURIComponent(CFG.firestoreDatabaseId || "(default)") + "/documents";
+var ROOM_PATH = "syncRooms/" + encodeURIComponent(CFG.roomId);
+var FULL_ROOM_NAME = "projects/" + CFG.projectId + "/databases/" + (CFG.firestoreDatabaseId || "(default)") + "/documents/syncRooms/" + CFG.roomId;
+var CACHE_KEY = "aa_staff_cache_v1_" + CFG.roomId.slice(0, 16);
+var QUEUE_KEY = "aa_staff_queue_v1_" + CFG.roomId.slice(0, 16);
+
+var state = {
+  tab: "order",
+  parties: [],
+  items: [],
+  vouchers: [],
+  queue: [],
+  selectedPartyId: "",
+  draftLines: [],
+  paymentMode: "Credit",
+  applyVat: true,
+  gps: null,
+  gpsError: "",
+  gpsLocating: false,
+  dueFilter: "with_due",
+  orderFilter: "all",
+  online: navigator.onLine !== false,
+  syncing: false,
+  staffBlocked: false,
+  submitting: false,
+  lastSyncedAt: "",
+  toastTimer: null
+};
+
+function lsGet(k){ try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
+function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+
+function fmt(n){
+  var num = Number(n) || 0;
+  try { return num.toLocaleString("en-NP", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  catch(e){ return num.toFixed(2); }
+}
+
+function el(tag, attrs, children){
+  var node = document.createElement(tag);
+  if (attrs) {
+    Object.keys(attrs).forEach(function(k){
+      if (k === "class") node.className = attrs[k];
+      else if (k === "text") node.textContent = attrs[k];
+      else if (k === "style") node.setAttribute("style", attrs[k]);
+      else if (k.indexOf("on") === 0 && typeof attrs[k] === "function") node.addEventListener(k.slice(2).toLowerCase(), attrs[k]);
+      else if (attrs[k] !== null && attrs[k] !== undefined && attrs[k] !== false) node.setAttribute(k, String(attrs[k]));
+    });
+  }
+  if (children) {
+    (Array.isArray(children) ? children : [children]).forEach(function(c){
+      if (c === null || c === undefined || c === false) return;
+      if (typeof c === "string" || typeof c === "number") node.appendChild(document.createTextNode(String(c)));
+      else node.appendChild(c);
+    });
+  }
+  return node;
+}
+
+function toast(msg, kind){
+  var t = document.getElementById("toastRoot");
+  t.textContent = msg;
+  t.className = "toast " + (kind || "info");
+  if (state.toastTimer) clearTimeout(state.toastTimer);
+  state.toastTimer = setTimeout(function(){ t.className = "hidden toast"; }, 3600);
+}
+
+// Firestore REST Value decoders & encoders
+function fromVal(v){
+  if (!v || typeof v !== "object") return null;
+  if ("stringValue" in v) return v.stringValue;
+  if ("integerValue" in v) return Number(v.integerValue);
+  if ("doubleValue" in v) return Number(v.doubleValue);
+  if ("booleanValue" in v) return Boolean(v.booleanValue);
+  if ("nullValue" in v) return null;
+  if ("timestampValue" in v) return v.timestampValue;
+  if ("arrayValue" in v) {
+    return ((v.arrayValue && v.arrayValue.values) || []).map(fromVal);
+  }
+  if ("mapValue" in v) {
+    var out = {};
+    var f = (v.mapValue && v.mapValue.fields) || {};
+    Object.keys(f).forEach(function(k){ out[k] = fromVal(f[k]); });
+    return out;
+  }
+  return null;
+}
+
+function fromDoc(doc){
+  var parts = String(doc.name || "").split("/");
+  var obj = { id: parts[parts.length - 1] || "" };
+  var f = doc.fields || {};
+  Object.keys(f).forEach(function(k){ obj[k] = fromVal(f[k]); });
+  return obj;
+}
+
+function toVal(x){
+  if (x === null || x === undefined) return { nullValue: null };
+  if (typeof x === "boolean") return { booleanValue: x };
+  if (typeof x === "number") {
+    if (!Number.isFinite(x)) return { doubleValue: 0 };
+    return { doubleValue: x };
+  }
+  if (typeof x === "string") return { stringValue: x };
+  if (Array.isArray(x)) return { arrayValue: { values: x.map(toVal) } };
+  if (typeof x === "object") {
+    var f = {};
+    Object.keys(x).forEach(function(k){
+      if (x[k] !== undefined) f[k] = toVal(x[k]);
+    });
+    return { mapValue: { fields: f } };
+  }
+  return { stringValue: String(x) };
+}
+
+async function fetchCollection(sub){
+  var all = [];
+  var pageToken = "";
+  for (var i = 0; i < 6; i++) {
+    var url = BASE + "/" + ROOM_PATH + "/" + sub + "?pageSize=300&key=" + encodeURIComponent(CFG.apiKey);
+    if (pageToken) url += "&pageToken=" + encodeURIComponent(pageToken);
+    var res = await fetch(url, { method: "GET", cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    var data = await res.json();
+    if (Array.isArray(data.documents)) {
+      data.documents.forEach(function(d){ all.push(fromDoc(d)); });
+    }
+    if (!data.nextPageToken) break;
+    pageToken = data.nextPageToken;
+  }
+  return all;
+}
+
+async function checkStaffActiveAndPing(){
+  if (!CFG.staffDocId) return;
+  var url = BASE + "/" + ROOM_PATH + "/staffIds/" + encodeURIComponent(CFG.staffDocId)
+    + "?key=" + encodeURIComponent(CFG.apiKey);
+  try {
+    var res = await fetch(url, { method: "GET", cache: "no-store" });
+    if (res.ok) {
+      var doc = await res.json();
+      var obj = fromDoc(doc);
+      state.staffBlocked = (obj.active === false);
+      renderBlockedBanner();
+      // Best-effort heartbeat lastSeenIso
+      if (!state.staffBlocked) {
+        var commitUrl = BASE + ":commit?key=" + encodeURIComponent(CFG.apiKey);
+        fetch(commitUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            writes: [{
+              update: {
+                name: FULL_ROOM_NAME + "/staffIds/" + CFG.staffDocId,
+                fields: { lastSeenIso: { stringValue: new Date().toISOString() } }
+              },
+              updateMask: { fieldPaths: ["lastSeenIso"] },
+              updateTransforms: [{ fieldPath: "updatedAt", setToServerValue: "REQUEST_TIME" }],
+              currentDocument: { exists: true }
+            }]
+          })
+        }).catch(function(){});
+      }
+    }
+  } catch(e){}
+}
+
+async function commitVoucher(v){
+  var safeLines = (v.lines || []).slice(0, 20).map(function(l){
+    var m = {
+      itemId: String(l.itemId || ""),
+      description: String(l.description || "Item").slice(0, 120),
+      unit: String(l.unit || "Pcs").slice(0, 24),
+      qty: Number(l.qty) || 0,
+      rate: Number(l.rate) || 0,
+      discountPct: Number(l.discountPct) || 0,
+      amount: Number(l.amount) || 0
+    };
+    return toVal(m);
+  });
+
+  var fields = {
+    ownerId: { stringValue: CFG.roomId },
+    voucherNo: { stringValue: String(v.voucherNo).slice(0, 40) },
+    voucherType: { stringValue: "sales_quotation" },
+    date: { stringValue: String(v.date).slice(0, 20) },
+    nepaliDate: { stringValue: String(v.nepaliDate || "").slice(0, 20) },
+    partyId: { stringValue: String(v.partyId || "").slice(0, 128) },
+    partyName: { stringValue: String(v.partyName || "Walk-in").slice(0, 120) },
+    referenceNo: { stringValue: String(v.referenceNo || "").slice(0, 64) },
+    notes: { stringValue: String(v.notes || "").slice(0, 500) },
+    paymentMode: { stringValue: ["Cash","Credit","Bank","Cheque"].indexOf(v.paymentMode) >= 0 ? v.paymentMode : "Credit" },
+    status: { stringValue: "draft" },
+    subtotal: { doubleValue: Number(v.subtotal) || 0 },
+    discountAmount: { doubleValue: Number(v.discountAmount) || 0 },
+    taxableAmount: { doubleValue: Number(v.taxableAmount) || 0 },
+    vatAmount: { doubleValue: Number(v.vatAmount) || 0 },
+    grandTotal: { doubleValue: Number(v.grandTotal) || 0 },
+    lines: { arrayValue: { values: safeLines } }
+  };
+
+  var url = BASE + ":commit?key=" + encodeURIComponent(CFG.apiKey);
+  var res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      writes: [{
+        update: {
+          name: FULL_ROOM_NAME + "/vouchers/" + v.id,
+          fields: fields
+        },
+        updateTransforms: [
+          { fieldPath: "createdAt", setToServerValue: "REQUEST_TIME" },
+          { fieldPath: "updatedAt", setToServerValue: "REQUEST_TIME" }
+        ]
+      }]
+    })
+  });
+  if (!res.ok) {
+    var errTxt = "";
+    try { errTxt = await res.text(); } catch(e){}
+    throw new Error("Save failed (" + res.status + ") " + errTxt.slice(0, 120));
+  }
+}
+
+function updateStatusPill(){
+  var pill = document.getElementById("statusPill");
+  var txt = document.getElementById("statusText");
+  if (state.syncing) {
+    pill.className = "status-pill syncing";
+    txt.textContent = "SYNCING";
+  } else if (!state.online) {
+    pill.className = "status-pill offline";
+    txt.textContent = "OFFLINE";
+  } else {
+    pill.className = "status-pill";
+    txt.textContent = "LIVE";
+  }
+  document.getElementById("lastSyncText").textContent = state.lastSyncedAt ? ("Updated: " + state.lastSyncedAt) : "";
+}
+
+function renderBlockedBanner(){
+  var b = document.getElementById("blockedBanner");
+  var btn = document.getElementById("btnSubmitOrder");
+  if (state.staffBlocked) {
+    b.className = "banner banner-danger";
+    btn.disabled = true;
+  } else {
+    b.className = "banner banner-danger hidden";
+    btn.disabled = state.submitting;
+  }
+}
+
+function renderQueueBanner(){
+  var b = document.getElementById("queueBanner");
+  var t = document.getElementById("queueText");
+  if (state.queue.length > 0) {
+    b.className = "banner banner-warn";
+    t.textContent = state.queue.length + " वटा अर्डर अफलाइन सेभ छ — नेट आउने बित्तिकै अफिसमा जान्छ।";
+  } else {
+    b.className = "banner banner-warn hidden";
+  }
+}
+
+async function flushQueue(){
+  if (!state.online || state.queue.length === 0) return;
+  var remaining = [];
+  var sent = 0;
+  for (var i = 0; i < state.queue.length; i++) {
+    var ord = state.queue[i];
+    try {
+      await commitVoucher(ord);
+      sent++;
+    } catch(e) {
+      remaining.push(ord);
+    }
+  }
+  state.queue = remaining;
+  lsSet(QUEUE_KEY, state.queue);
+  renderQueueBanner();
+  if (sent > 0) {
+    toast(sent + " offline order(s) sent to Office PC!", "success");
+    await syncAll(true);
+  }
+}
+
+async function syncAll(quiet){
+  if (state.syncing) return;
+  state.syncing = true;
+  updateStatusPill();
+  try {
+    var results = await Promise.all([
+      fetchCollection("parties"),
+      fetchCollection("items"),
+      fetchCollection("vouchers")
+    ]);
+    state.parties = results[0];
+    state.items = results[1];
+    state.vouchers = results[2];
+    state.online = true;
+    state.lastSyncedAt = new Date().toLocaleTimeString();
+    lsSet(CACHE_KEY, {
+      parties: state.parties,
+      items: state.items,
+      vouchers: state.vouchers,
+      lastSyncedAt: state.lastSyncedAt
+    });
+    await checkStaffActiveAndPing();
+    renderAll();
+    if (!quiet) toast("डेटा अपडेट भयो (Live synced)", "success");
+  } catch(e) {
+    state.online = false;
+    if (!quiet) toast("नेट कनेक्ट भएन — पुरानो सेभ डेटा देखाइँदैछ।", "error");
+  } finally {
+    state.syncing = false;
+    updateStatusPill();
+  }
+}
+
+// Party ledger balance calculation (matches src/lib/partyBalance.ts exactly)
+function getImpact(v){
+  var amt = Math.max(0, Number(v.grandTotal) || 0);
+  switch (v.voucherType) {
+    case "sales_invoice": return { dr: amt, cr: 0 };
+    case "purchase_invoice": return { dr: 0, cr: amt };
+    case "sales_return": return { dr: 0, cr: amt };
+    case "purchase_return": return { dr: amt, cr: 0 };
+    case "receipt": return { dr: 0, cr: amt };
+    case "payment": return { dr: amt, cr: 0 };
+    case "debit_note": return { dr: amt, cr: 0 };
+    case "credit_note": return { dr: 0, cr: amt };
+    case "journal":
+    case "cash_bank": {
+      var lines = Array.isArray(v.lines) ? v.lines : [];
+      var dr = 0, cr = 0;
+      lines.forEach(function(l){
+        dr += Number(l.payment) || 0;
+        cr += Number(l.receipt) || 0;
+      });
+      return { dr: dr, cr: cr };
+    }
+    default: return { dr: 0, cr: 0 };
+  }
+}
+
+function computePartySummary(party){
+  var op = Math.max(0, Number(party.openingBalance) || 0);
+  var opSigned = party.balanceType === "Cr" ? -op : op;
+  var pNameLower = String(party.name || "").trim().toLowerCase();
+  var matched = state.vouchers.filter(function(v){
+    if (v.status === "cancelled") return false;
+    if (v.partyId && v.partyId === party.id) return true;
+    if (!v.partyId && pNameLower && String(v.partyName || "").trim().toLowerCase() === pNameLower) return true;
+    return false;
+  }).filter(function(v){
+    var imp = getImpact(v);
+    return imp.dr > 0 || imp.cr > 0;
+  }).sort(function(a, b){
+    var c = String(a.date || "").localeCompare(String(b.date || ""));
+    if (c !== 0) return c;
+    return String(a.voucherNo || "").localeCompare(String(b.voucherNo || ""));
+  });
+
+  var running = opSigned, totDr = 0, totCr = 0;
+  var txs = matched.map(function(v){
+    var imp = getImpact(v);
+    totDr += imp.dr;
+    totCr += imp.cr;
+    running += imp.dr - imp.cr;
+    return { v: v, dr: imp.dr, cr: imp.cr, running: running };
+  }).reverse();
+
+  return {
+    party: party,
+    openingSigned: opSigned,
+    totalDebit: totDr,
+    totalCredit: totCr,
+    closingSigned: running,
+    closingBalance: Math.abs(running),
+    closingType: running < 0 ? "Cr" : "Dr",
+    creditLimit: Math.max(0, Number(party.creditLimit) || 0),
+    txs: txs
+  };
+}
+
+function isMobileOrder(v){
+  if (v.voucherType !== "sales_quotation") return false;
+  var ref = String(v.referenceNo || "").toUpperCase();
+  var notes = String(v.notes || "");
+  return ref.indexOf("MOB-") === 0 || notes.indexOf("[Mobile Order") >= 0;
+}
+
+function extractConverted(v){
+  var m = String(v.notes || "").match(/\[Converted\s*->\s*([^\]]+)\]/i);
+  if (m && m[1]) return m[1].trim();
+  var vNo = String(v.voucherNo || "").trim();
+  for (var i = 0; i < state.vouchers.length; i++) {
+    var o = state.vouchers[i];
+    if (o.voucherType === "sales_invoice" && o.status !== "cancelled" && String(o.referenceNo || "").trim() === vNo) {
+      return o.voucherNo;
+    }
+  }
+  return null;
+}
+
+function extractGps(v){
+  var m = String(v.notes || "").match(/\[GPS:\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)(?:\s*±\s*(\d+))?\s*\]/i);
+  if (!m) return null;
+  var lat = Number(m[1]), lng = Number(m[2]);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+  return { lat: lat, lng: lng, acc: m[3] ? Number(m[3]) : null };
+}
+
+function extractStaffTag(v){
+  var m = String(v.notes || "").match(/\[Mobile Order\s*-\s*([^\]]+)\]/i);
+  return m && m[1] ? m[1].trim() : "Field Staff";
+}
+
+function stripTags(notes){
+  return String(notes || "")
+    .replace(/\[Mobile Order[^\]]*\]/gi, "")
+    .replace(/\[Converted\s*->[^\]]*\]/gi, "")
+    .replace(/\[GPS:[^\]]*\]/gi, "")
+    .trim();
+}
+
+function calcTotals(){
+  var sub = 0, disc = 0, taxable = 0;
+  state.draftLines.forEach(function(l){
+    var g = (Number(l.qty) || 0) * (Number(l.rate) || 0);
+    var d = g * ((Number(l.discountPct) || 0) / 100);
+    var net = Math.max(0, g - d);
+    sub += g;
+    disc += d;
+    if (state.applyVat && l.vatApplicable !== false) taxable += net;
+  });
+  var vat = state.applyVat ? Number(((taxable * CFG.vatRate) / 100).toFixed(2)) : 0;
+  var grand = Number((Math.max(0, sub - disc) + vat).toFixed(2));
+  return {
+    subtotal: Number(sub.toFixed(2)),
+    discountAmount: Number(disc.toFixed(2)),
+    taxableAmount: Number(taxable.toFixed(2)),
+    vatAmount: vat,
+    grandTotal: grand
+  };
+}
+
+function renderSelectedPartyDue(){
+  var box = document.getElementById("selectedPartyDue");
+  var p = state.parties.find(function(x){ return x.id === state.selectedPartyId; });
+  if (!p) {
+    box.className = "due-box hidden";
+    box.innerHTML = "";
+    return;
+  }
+  var s = computePartySummary(p);
+  box.className = "due-box " + (s.closingBalance > 0.01 ? (s.closingType === "Dr" ? "dr" : "cr") : "");
+  box.innerHTML = "";
+  var top = el("div", { class: "between" }, [
+    el("div", null, [
+      el("div", { style: "font-weight:800", text: p.name || "" }),
+      el("div", { class: "muted", text: [p.phone, p.address].filter(Boolean).join(" · ") || p.partyType || "" })
+    ]),
+    el("span", {
+      class: "due-chip " + (s.closingBalance <= 0.01 ? "due-zero" : (s.closingType === "Dr" ? "due-dr" : "due-cr")),
+      text: s.closingBalance <= 0.01 ? "Clear (0.00)" : ("Rs. " + fmt(s.closingBalance) + " " + s.closingType)
+    })
+  ]);
+  box.appendChild(top);
+  var metaParts = [];
+  metaParts.push(s.closingType === "Dr" ? "लिनु पर्ने (उधारो)" : "तिर्नु पर्ने");
+  if (s.creditLimit > 0) metaParts.push("Limit: Rs. " + fmt(s.creditLimit));
+  metaParts.push("Bills: " + s.txs.length);
+  box.appendChild(el("div", { class: "muted", style: "margin-top:4px", text: metaParts.join(" · ") }));
+}
+
+function renderDraftLines(){
+  var wrap = document.getElementById("draftLinesWrap");
+  wrap.innerHTML = "";
+  if (state.draftLines.length === 0) {
+    var em = el("div", { class: "empty" }, ["अहिलेसम्म कुनै सामान थपिएको छैन। माथि ", el("strong", { text: '"+ सामान थप्नुहोस्"' }), " थिच्नुहोस्।"]);
+    wrap.appendChild(em);
+  } else {
+    state.draftLines.forEach(function(l, idx){
+      var gross = (Number(l.qty) || 0) * (Number(l.rate) || 0);
+      var disc = gross * ((Number(l.discountPct) || 0) / 100);
+      var amt = Math.max(0, gross - disc);
+
+      var qtyInput = el("input", {
+        type: "number", step: "any", min: "0", value: String(l.qty),
+        onInput: function(e){
+          state.draftLines[idx].qty = Math.max(0, Number(e.target.value) || 0);
+          renderTotals();
+          amtEl.textContent = "Rs. " + fmt(Math.max(0, state.draftLines[idx].qty * state.draftLines[idx].rate * (1 - (state.draftLines[idx].discountPct || 0)/100)));
+        }
+      });
+      var rateInput = el("input", {
+        class: "mini-input num", type: "number", step: "any", min: "0", value: String(l.rate),
+        onInput: function(e){
+          state.draftLines[idx].rate = Math.max(0, Number(e.target.value) || 0);
+          renderTotals();
+          amtEl.textContent = "Rs. " + fmt(Math.max(0, state.draftLines[idx].qty * state.draftLines[idx].rate * (1 - (state.draftLines[idx].discountPct || 0)/100)));
+        }
+      });
+      var discInput = el("input", {
+        class: "mini-input num", type: "number", step: "any", min: "0", max: "100", value: String(l.discountPct || 0),
+        onInput: function(e){
+          state.draftLines[idx].discountPct = Math.min(100, Math.max(0, Number(e.target.value) || 0));
+          renderTotals();
+          amtEl.textContent = "Rs. " + fmt(Math.max(0, state.draftLines[idx].qty * state.draftLines[idx].rate * (1 - (state.draftLines[idx].discountPct || 0)/100)));
+        }
+      });
+      var amtEl = el("span", { class: "num", style: "font-weight:800;font-size:13px;color:#1e1b4b", text: "Rs. " + fmt(amt) });
+
+      var card = el("div", { class: "line-item" }, [
+        el("div", { class: "line-name" }, [
+          el("span", { text: (idx + 1) + ". " + l.description + " (" + l.unit + ")" }),
+          el("button", {
+            type: "button", class: "btn btn-danger-outline", text: "हटाउने",
+            onClick: function(){ state.draftLines.splice(idx, 1); renderDraftLines(); }
+          })
+        ]),
+        el("div", { class: "line-grid" }, [
+          el("div", null, [
+            el("span", { class: "mini-lbl", text: "परिमाण (Qty)" }),
+            el("div", { class: "qty-wrap" }, [
+              el("button", { type: "button", text: "−", onClick: function(){ state.draftLines[idx].qty = Math.max(1, (Number(state.draftLines[idx].qty) || 1) - 1); renderDraftLines(); } }),
+              qtyInput,
+              el("button", { type: "button", text: "+", onClick: function(){ state.draftLines[idx].qty = (Number(state.draftLines[idx].qty) || 0) + 1; renderDraftLines(); } })
+            ])
+          ]),
+          el("div", null, [el("span", { class: "mini-lbl", text: "दर (Rate)" }), rateInput]),
+          el("div", null, [el("span", { class: "mini-lbl", text: "छुट %" }), discInput])
+        ]),
+        el("div", { class: "between", style: "margin-top:6px" }, [
+          el("span", { class: "muted", text: l.vatApplicable === false ? "Non-VAT" : ("VAT " + CFG.vatRate + "%") }),
+          amtEl
+        ])
+      ]);
+      wrap.appendChild(card);
+    });
+  }
+  renderTotals();
+}
+
+function renderTotals(){
+  var t = calcTotals();
+  document.getElementById("totSub").textContent = "Rs. " + fmt(t.subtotal);
+  document.getElementById("totDisc").textContent = "Rs. " + fmt(t.discountAmount);
+  document.getElementById("totVatLbl").textContent = "VAT (" + CFG.vatRate + "%)";
+  document.getElementById("totVat").textContent = "Rs. " + fmt(t.vatAmount);
+  document.getElementById("totGrand").textContent = "Rs. " + fmt(t.grandTotal);
+}
+
+function renderGps(){
+  var txt = document.getElementById("gpsStatusText");
+  var btn = document.getElementById("btnCaptureGps");
+  if (state.gpsLocating) {
+    txt.textContent = "📍 स्थान खोजिँदैछ...";
+    btn.textContent = "खोज्दै...";
+    btn.disabled = true;
+  } else if (state.gps) {
+    var accTxt = state.gps.acc ? (" (±" + Math.round(state.gps.acc) + "m)") : "";
+    txt.textContent = "📍 " + state.gps.lat.toFixed(5) + ", " + state.gps.lng.toFixed(5) + accTxt;
+    txt.style.color = "#065f46";
+    btn.textContent = "↻ GPS फेरि";
+    btn.disabled = false;
+  } else if (state.gpsError) {
+    txt.textContent = state.gpsError;
+    txt.style.color = "#92400e";
+    btn.textContent = "📍 Retry GPS";
+    btn.disabled = false;
+  } else {
+    txt.textContent = "📍 GPS स्थान (ऐच्छिक / Optional)";
+    txt.style.color = "";
+    btn.textContent = "📍 GPS लिनुहोस्";
+    btn.disabled = false;
+  }
+}
+
+function captureGps(){
+  if (!navigator.geolocation) {
+    state.gpsError = "GPS उपलब्ध छैन — अर्डर बिना GPS नै पठाउन सकिन्छ।";
+    renderGps();
+    return;
+  }
+  state.gpsLocating = true;
+  state.gpsError = "";
+  renderGps();
+  navigator.geolocation.getCurrentPosition(
+    function(pos){
+      state.gpsLocating = false;
+      state.gps = {
+        lat: pos.coords.latitude,
+        lng: pos.coords.longitude,
+        acc: Number.isFinite(pos.coords.accuracy) ? pos.coords.accuracy : null
+      };
+      renderGps();
+      toast("GPS स्थान सुरक्षित भयो!", "success");
+    },
+    function(){
+      state.gpsLocating = false;
+      state.gpsError = "GPS अनुमति मिलेन — बिना GPS नै अर्डर पठाउन सकिन्छ।";
+      renderGps();
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+  );
+}
+
+function renderDues(){
+  var summaries = state.parties.map(computePartySummary);
+  var rec = 0, pay = 0;
+  summaries.forEach(function(s){
+    if (s.closingSigned > 0) rec += s.closingSigned;
+    else if (s.closingSigned < 0) pay += Math.abs(s.closingSigned);
+  });
+  document.getElementById("sumReceivable").textContent = "Rs. " + fmt(rec);
+  document.getElementById("sumPayable").textContent = "Rs. " + fmt(pay);
+
+  var q = (document.getElementById("dueSearch").value || "").trim().toLowerCase();
+  var filtered = summaries.filter(function(s){
+    if (state.dueFilter === "with_due" && s.closingBalance <= 0.01) return false;
+    if (state.dueFilter === "customer" && s.party.partyType !== "customer") return false;
+    if (state.dueFilter === "supplier" && s.party.partyType !== "supplier") return false;
+    if (!q) return true;
+    return [s.party.name, s.party.phone, s.party.address, s.party.code].some(function(x){
+      return String(x || "").toLowerCase().indexOf(q) >= 0;
+    });
+  }).sort(function(a, b){ return b.closingBalance - a.closingBalance; });
+
+  var list = document.getElementById("duesList");
+  list.innerHTML = "";
+  if (filtered.length === 0) {
+    list.appendChild(el("div", { class: "empty", text: "कुनै पार्टी भेटिएन।" }));
+    return;
+  }
+  filtered.slice(0, 150).forEach(function(s){
+    var p = s.party;
+    var row = el("div", { class: "party-row", onClick: function(){ openPartyStatementModal(s); } }, [
+      el("div", { class: "between" }, [
+        el("div", { style: "min-width:0" }, [
+          el("div", { class: "party-name", text: p.name || "Unnamed" }),
+          el("div", { class: "muted", text: [p.partyType, p.phone, p.address].filter(Boolean).join(" · ") })
+        ]),
+        el("span", {
+          class: "due-chip num " + (s.closingBalance <= 0.01 ? "due-zero" : (s.closingType === "Dr" ? "due-dr" : "due-cr")),
+          text: "Rs. " + fmt(s.closingBalance) + " " + s.closingType
+        })
+      ]),
+      el("div", { class: "muted", style: "margin-top:4px", text: "Total Dr: " + fmt(s.totalDebit) + " · Cr: " + fmt(s.totalCredit) + " · " + s.txs.length + " bills" })
+    ]);
+    list.appendChild(row);
+  });
+}
+
+function renderOrders(){
+  var remote = state.vouchers.filter(isMobileOrder).sort(function(a, b){
+    return String(b.id || "").localeCompare(String(a.id || ""));
+  });
+  var remoteIds = {};
+  remote.forEach(function(v){ remoteIds[v.id] = true; });
+  var localQ = state.queue.filter(function(q){ return !remoteIds[q.id]; });
+
+  var merged = [];
+  localQ.forEach(function(v){ merged.push({ v: v, queued: true, billed: null }); });
+  remote.forEach(function(v){ merged.push({ v: v, queued: false, billed: extractConverted(v) }); });
+
+  var filtered = merged.filter(function(r){
+    if (state.orderFilter === "pending") return !r.billed;
+    if (state.orderFilter === "billed") return Boolean(r.billed);
+    return true;
+  });
+
+  document.getElementById("orderCountText").textContent = filtered.length + " order(s)";
+  var wrap = document.getElementById("ordersList");
+  wrap.innerHTML = "";
+  if (filtered.length === 0) {
+    wrap.appendChild(el("div", { class: "empty", text: "कुनै मोबाइल अर्डर भेटिएन।" }));
+    return;
+  }
+
+  filtered.slice(0, 120).forEach(function(r){
+    var v = r.v;
+    var gps = extractGps(v);
+    var statusEl = r.queued
+      ? el("span", { class: "badge badge-queued", text: "Queued Offline" })
+      : r.billed
+        ? el("span", { class: "badge badge-billed", text: "Billed: " + r.billed })
+        : el("span", { class: "badge badge-pending", text: "Pending" });
+
+    var itemLines = (v.lines || []).slice(0, 4).map(function(l){
+      return (l.description || "Item") + " × " + (l.qty || 0);
+    }).join(", ");
+    if ((v.lines || []).length > 4) itemLines += " +" + (v.lines.length - 4) + " more";
+
+    var kids = [
+      el("div", { class: "between" }, [
+        el("div", null, [
+          el("div", { class: "party-name", text: v.partyName || "Customer" }),
+          el("div", { class: "muted mono", text: (v.voucherNo || "") + " · " + (v.date || "") + " · " + (v.paymentMode || "Credit") })
+        ]),
+        statusEl
+      ]),
+      el("div", { class: "muted", style: "margin-top:5px", text: itemLines || "—" }),
+      el("div", { class: "between", style: "margin-top:6px" }, [
+        el("span", { class: "muted", text: "Staff: " + extractStaffTag(v) }),
+        el("span", { class: "num", style: "font-weight:800;color:#1e1b4b", text: "Rs. " + fmt(v.grandTotal) })
+      ])
+    ];
+    var cleanNote = stripTags(v.notes);
+    if (cleanNote) kids.push(el("div", { class: "muted", style: "margin-top:4px;font-style:italic", text: cleanNote }));
+    if (gps) {
+      var mapsUrl = "https://www.google.com/maps?q=" + gps.lat.toFixed(6) + "," + gps.lng.toFixed(6);
+      kids.push(el("a", {
+        href: mapsUrl, target: "_blank", rel: "noopener noreferrer",
+        style: "display:inline-block;margin-top:6px;font-size:11.5px;font-weight:700;color:#047857;text-decoration:none",
+        text: "📍 Google Map मा हेर्नुहोस् (" + gps.lat.toFixed(4) + ", " + gps.lng.toFixed(4) + ")"
+      }));
+    }
+    wrap.appendChild(el("div", { class: "order-card" }, kids));
+  });
+}
+
+function renderAll(){
+  renderBlockedBanner();
+  renderQueueBanner();
+  renderSelectedPartyDue();
+  renderDraftLines();
+  renderDues();
+  renderOrders();
+  updateStatusPill();
+}
+
+// Modals
+function closeModal(){ document.getElementById("modalRoot").innerHTML = ""; }
+
+function openSheet(title, bodyBuilder){
+  var root = document.getElementById("modalRoot");
+  root.innerHTML = "";
+  var body = el("div", { class: "modal-body" });
+  var sheet = el("div", { class: "modal-sheet" }, [
+    el("div", { class: "modal-head" }, [
+      el("div", { class: "modal-title", text: title }),
+      el("button", { type: "button", class: "btn btn-outline btn-sm", text: "✕ Close", onClick: closeModal })
+    ]),
+    body
+  ]);
+  var backdrop = el("div", { class: "modal-backdrop", onClick: function(e){ if (e.target === backdrop) closeModal(); } }, [sheet]);
+  bodyBuilder(body);
+  root.appendChild(backdrop);
+}
+
+function openPartyPicker(){
+  openSheet("पार्टी / ग्राहक छान्नुहोस्", function(body){
+    var search = el("input", { class: "input", placeholder: "नाम, फोन वा ठेगाना...", style: "margin-bottom:10px" });
+    var list = el("div");
+    function draw(){
+      list.innerHTML = "";
+      var q = search.value.trim().toLowerCase();
+      var src = state.parties.filter(function(p){ return p.partyType === "customer" || p.partyType === "supplier"; });
+      if (src.length === 0) src = state.parties;
+      var matched = src.filter(function(p){
+        if (!q) return true;
+        return [p.name, p.phone, p.address, p.code].some(function(x){ return String(x || "").toLowerCase().indexOf(q) >= 0; });
+      }).slice(0, 80);
+      if (matched.length === 0) {
+        list.appendChild(el("div", { class: "empty", text: "कुनै पार्टी भेटिएन।" }));
+        return;
+      }
+      matched.forEach(function(p){
+        var s = computePartySummary(p);
+        list.appendChild(el("div", {
+          class: "pick-row",
+          onClick: function(){
+            state.selectedPartyId = p.id;
+            document.getElementById("partyInput").value = p.name || "";
+            renderSelectedPartyDue();
+            closeModal();
+          }
+        }, [
+          el("div", { style: "min-width:0" }, [
+            el("div", { style: "font-weight:800", text: p.name || "" }),
+            el("div", { class: "muted", text: [p.phone, p.address].filter(Boolean).join(" · ") || p.partyType || "" })
+          ]),
+          el("span", {
+            class: "due-chip num " + (s.closingBalance <= 0.01 ? "due-zero" : (s.closingType === "Dr" ? "due-dr" : "due-cr")),
+            text: "Rs. " + fmt(s.closingBalance) + " " + s.closingType
+          })
+        ]));
+      });
+    }
+    search.addEventListener("input", draw);
+    body.appendChild(search);
+    body.appendChild(list);
+    draw();
+    setTimeout(function(){ search.focus(); }, 60);
+  });
+}
+
+function openItemPicker(){
+  openSheet("सामान छान्नुहोस् (Add Product)", function(body){
+    var search = el("input", { class: "input", placeholder: "सामानको नाम वा SKU...", style: "margin-bottom:10px" });
+    var list = el("div");
+    function draw(){
+      list.innerHTML = "";
+      var q = search.value.trim().toLowerCase();
+      var matched = state.items.filter(function(it){
+        if (!q) return true;
+        return [it.name, it.sku, it.category].some(function(x){ return String(x || "").toLowerCase().indexOf(q) >= 0; });
+      }).slice(0, 80);
+      if (matched.length === 0) {
+        list.appendChild(el("div", { class: "empty", text: "कुनै सामान भेटिएन।" }));
+        return;
+      }
+      matched.forEach(function(it){
+        list.appendChild(el("div", {
+          class: "pick-row",
+          onClick: function(){
+            var exIdx = -1;
+            for (var i = 0; i < state.draftLines.length; i++) {
+              if (state.draftLines[i].itemId === it.id) { exIdx = i; break; }
+            }
+            if (exIdx >= 0) {
+              state.draftLines[exIdx].qty += 1;
+            } else if (state.draftLines.length >= 20) {
+              toast("एक अर्डरमा अधिकतम २० वटा सामान मात्र राख्न मिल्छ।", "error");
+              return;
+            } else {
+              state.draftLines.push({
+                itemId: it.id,
+                description: it.name || "Item",
+                unit: it.unit || "Pcs",
+                qty: 1,
+                rate: Number(it.salesRate) || 0,
+                discountPct: 0,
+                vatApplicable: it.vatApplicable !== false
+              });
+            }
+            renderDraftLines();
+            toast((it.name || "Item") + " थपियो!", "success");
+            closeModal();
+          }
+        }, [
+          el("div", { style: "min-width:0" }, [
+            el("div", { style: "font-weight:800", text: it.name || "" }),
+            el("div", { class: "muted", text: "Stock: " + (Number(it.currentStock) || 0) + " " + (it.unit || "Pcs") + (it.vatApplicable === false ? " · Non-VAT" : "") })
+          ]),
+          el("div", { class: "num", style: "font-weight:800;color:#1e1b4b;white-space:nowrap", text: "Rs. " + fmt(it.salesRate) })
+        ]));
+      });
+    }
+    search.addEventListener("input", draw);
+    body.appendChild(search);
+    body.appendChild(list);
+    draw();
+    setTimeout(function(){ search.focus(); }, 60);
+  });
+}
+
+function openPartyStatementModal(summary){
+  var p = summary.party;
+  openSheet(p.name || "Party Statement", function(body){
+    body.appendChild(el("div", { class: "summary-grid" }, [
+      el("div", { class: "sum-card " + (summary.closingType === "Dr" ? "sum-dr" : "sum-cr") }, [
+        el("div", { class: "sum-lbl", text: "बाँकी / Closing (" + summary.closingType + ")" }),
+        el("div", { class: "sum-val num", text: "Rs. " + fmt(summary.closingBalance) })
+      ]),
+      el("div", { class: "sum-card", style: "background:#f8fafc;border-color:#cbd5e1" }, [
+        el("div", { class: "sum-lbl", text: "Opening / Bills" }),
+        el("div", { class: "sum-val num", text: fmt(Math.abs(summary.openingSigned)) + " (" + summary.txs.length + ")" })
+      ])
+    ]));
+    body.appendChild(el("div", { class: "between", style: "margin-bottom:10px" }, [
+      el("span", { class: "muted", text: [p.phone, p.address].filter(Boolean).join(" · ") || p.partyType || "" }),
+      el("button", {
+        type: "button", class: "btn btn-primary btn-sm", text: "यो पार्टीमा अर्डर हाल्नुहोस्",
+        onClick: function(){
+          state.selectedPartyId = p.id;
+          document.getElementById("partyInput").value = p.name || "";
+          renderSelectedPartyDue();
+          switchTab("order");
+          closeModal();
+        }
+      })
+    ]));
+    if (summary.txs.length === 0) {
+      body.appendChild(el("div", { class: "empty", text: "कुनै कारोबार भेटिएन।" }));
+      return;
+    }
+    summary.txs.slice(0, 80).forEach(function(tx){
+      var v = tx.v;
+      body.appendChild(el("div", { class: "tx-row" }, [
+        el("div", { class: "between" }, [
+          el("span", { style: "font-weight:700", text: (v.voucherNo || "") + " (" + (v.voucherType || "") + ")" }),
+          el("span", { class: "num", style: "font-weight:800", text: (tx.dr > 0 ? "Dr " + fmt(tx.dr) : "Cr " + fmt(tx.cr)) })
+        ]),
+        el("div", { class: "between muted" }, [
+          el("span", { text: (v.date || "") + " · " + (v.paymentMode || "") }),
+          el("span", { class: "num", text: "Bal: " + fmt(Math.abs(tx.running)) + " " + (tx.running < 0 ? "Cr" : "Dr") })
+        ])
+      ]));
+    });
+  });
+}
+
+function makeOrderNo(){
+  var d = new Date();
+  var yy = String(d.getFullYear()).slice(-2);
+  var mm = String(d.getMonth() + 1).padStart(2, "0");
+  var dd = String(d.getDate()).padStart(2, "0");
+  var rand = Math.floor(1000 + Math.random() * 9000);
+  return "MO-" + yy + mm + dd + "-" + rand;
+}
+
+async function submitOrder(e){
+  e.preventDefault();
+  if (state.staffBlocked) {
+    toast("यो Staff ID अफिसबाट बन्द (Paused) गरिएको छ।", "error");
+    return;
+  }
+  var resolvedParty = state.parties.find(function(p){ return p.id === state.selectedPartyId; });
+  var typedName = (document.getElementById("partyInput").value || "").trim();
+  var partyName = (resolvedParty && resolvedParty.name) ? resolvedParty.name : typedName;
+  if (!partyName) {
+    toast("कृपया ग्राहक / पार्टीको नाम छान्नुहोस्।", "error");
+    return;
+  }
+  if (state.draftLines.length === 0) {
+    toast("कम्तिमा एउटा सामान थप्नुहोस्।", "error");
+    return;
+  }
+  var validLines = state.draftLines.filter(function(l){ return (Number(l.qty) || 0) > 0; }).slice(0, 20).map(function(l){
+    var g = (Number(l.qty) || 0) * (Number(l.rate) || 0);
+    var d = g * ((Number(l.discountPct) || 0) / 100);
+    return {
+      itemId: l.itemId || "",
+      description: l.description || "Item",
+      unit: l.unit || "Pcs",
+      qty: Number(l.qty) || 0,
+      rate: Number(l.rate) || 0,
+      discountPct: Number(l.discountPct) || 0,
+      amount: Number(Math.max(0, g - d).toFixed(2))
+    };
+  });
+  if (validLines.length === 0) {
+    toast("सामानको Qty शून्य भन्दा बढी राख्नुहोस्।", "error");
+    return;
+  }
+
+  var orderNo = makeOrderNo();
+  var totals = calcTotals();
+  var staffLabel = CFG.staffCode ? (CFG.staffName + " (" + CFG.staffCode + ")") : CFG.staffName;
+  var staffTag = "[Mobile Order - " + staffLabel + "]";
+  var gpsTag = "";
+  if (state.gps) {
+    var acc = state.gps.acc ? ("±" + Math.round(state.gps.acc)) : "";
+    gpsTag = " [GPS:" + state.gps.lat.toFixed(6) + "," + state.gps.lng.toFixed(6) + acc + "]";
+  }
+  var prefix = staffTag + gpsTag;
+  var rawNote = (document.getElementById("orderNotes").value || "").trim();
+  var maxLen = Math.max(0, 480 - prefix.length - 1);
+  var combinedNotes = prefix + (rawNote ? (" " + rawNote.slice(0, maxLen)) : "");
+
+  var voucher = {
+    id: "mob_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+    ownerId: CFG.roomId,
+    voucherNo: orderNo,
+    voucherType: "sales_quotation",
+    date: new Date().toISOString().slice(0, 10),
+    nepaliDate: "",
+    partyId: resolvedParty ? resolvedParty.id : "",
+    partyName: partyName.slice(0, 120),
+    referenceNo: "MOB-" + orderNo,
+    notes: combinedNotes,
+    paymentMode: state.paymentMode,
+    status: "draft",
+    subtotal: totals.subtotal,
+    discountAmount: totals.discountAmount,
+    taxableAmount: totals.taxableAmount,
+    vatAmount: totals.vatAmount,
+    grandTotal: totals.grandTotal,
+    lines: validLines
+  };
+
+  state.submitting = true;
+  var btn = document.getElementById("btnSubmitOrder");
+  btn.disabled = true;
+  btn.textContent = "पठाउँदैछ...";
+
+  try {
+    if (state.online) {
+      await commitVoucher(voucher);
+      state.vouchers.unshift(voucher);
+      toast("अर्डर अफिस कम्प्युटरमा पुग्यो! (" + orderNo + ")", "success");
+    } else {
+      throw new Error("offline");
+    }
+  } catch(err) {
+    state.queue.unshift(voucher);
+    lsSet(QUEUE_KEY, state.queue);
+    renderQueueBanner();
+    toast("अफलाइन सेभ भयो (" + orderNo + ") — नेट आएपछि अफिसमा जान्छ!", "info");
+  } finally {
+    state.submitting = false;
+    btn.disabled = state.staffBlocked;
+    btn.textContent = "✓ अर्डर पठाउनुहोस् → Office PC";
+    state.draftLines = [];
+    state.selectedPartyId = "";
+    document.getElementById("partyInput").value = "";
+    document.getElementById("orderNotes").value = "";
+    renderSelectedPartyDue();
+    renderDraftLines();
+    renderOrders();
+    switchTab("orders");
+  }
+}
+
+function switchTab(name){
+  state.tab = name;
+  document.getElementById("tabOrder").className = name === "order" ? "" : "hidden";
+  document.getElementById("tabDues").className = name === "dues" ? "" : "hidden";
+  document.getElementById("tabOrders").className = name === "orders" ? "" : "hidden";
+  document.querySelectorAll(".nav-btn").forEach(function(b){
+    b.className = "nav-btn" + (b.getAttribute("data-tab") === name ? " active" : "");
+  });
+  if (name === "dues") renderDues();
+  if (name === "orders") renderOrders();
+}
+
+function init(){
+  document.getElementById("hdrCompany").textContent = CFG.companyName;
+  document.getElementById("hdrStaff").textContent = CFG.staffCode ? (CFG.staffCode + " · " + CFG.staffName) : CFG.staffName;
+  document.getElementById("hdrSyncId").textContent = CFG.syncId;
+  document.getElementById("vatLabel").textContent = "VAT " + CFG.vatRate + "% जोड्ने";
+
+  var cached = lsGet(CACHE_KEY);
+  if (cached && typeof cached === "object") {
+    state.parties = Array.isArray(cached.parties) ? cached.parties : [];
+    state.items = Array.isArray(cached.items) ? cached.items : [];
+    state.vouchers = Array.isArray(cached.vouchers) ? cached.vouchers : [];
+    state.lastSyncedAt = cached.lastSyncedAt || "";
+  }
+  var q = lsGet(QUEUE_KEY);
+  state.queue = Array.isArray(q) ? q : [];
+
+  document.getElementById("btnRefresh").addEventListener("click", function(){ syncAll(false); flushQueue(); });
+  document.getElementById("btnFlushQueue").addEventListener("click", function(){ flushQueue(); });
+  document.getElementById("btnOpenPartyPicker").addEventListener("click", openPartyPicker);
+  document.getElementById("btnOpenItemPicker").addEventListener("click", openItemPicker);
+  document.getElementById("btnCaptureGps").addEventListener("click", captureGps);
+  document.getElementById("orderForm").addEventListener("submit", submitOrder);
+  document.getElementById("partyInput").addEventListener("input", function(e){
+    var p = state.parties.find(function(x){ return x.id === state.selectedPartyId; });
+    if (p && p.name !== e.target.value) {
+      state.selectedPartyId = "";
+      renderSelectedPartyDue();
+    }
+  });
+  document.getElementById("chkVat").addEventListener("change", function(e){
+    state.applyVat = Boolean(e.target.checked);
+    renderTotals();
+  });
+  document.querySelectorAll(".mode-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.paymentMode = b.getAttribute("data-mode") || "Credit";
+      document.querySelectorAll(".mode-btn").forEach(function(x){
+        x.className = "mode-btn" + (x === b ? " active" : "");
+      });
+    });
+  });
+  document.getElementById("dueSearch").addEventListener("input", renderDues);
+  document.querySelectorAll("#dueFilters .chip").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.dueFilter = b.getAttribute("data-filter") || "with_due";
+      document.querySelectorAll("#dueFilters .chip").forEach(function(x){
+        x.className = "chip" + (x === b ? " active" : "");
+      });
+      renderDues();
+    });
+  });
+  document.querySelectorAll("#orderFilters .chip").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.orderFilter = b.getAttribute("data-filter") || "all";
+      document.querySelectorAll("#orderFilters .chip").forEach(function(x){
+        x.className = "chip" + (x === b ? " active" : "");
+      });
+      renderOrders();
+    });
+  });
+  document.querySelectorAll(".nav-btn").forEach(function(b){
+    b.addEventListener("click", function(){ switchTab(b.getAttribute("data-tab") || "order"); });
+  });
+
+  window.addEventListener("online", function(){
+    state.online = true;
+    updateStatusPill();
+    flushQueue();
+    syncAll(true);
+  });
+  window.addEventListener("offline", function(){
+    state.online = false;
+    updateStatusPill();
+  });
+
+  renderAll();
+  renderGps();
+  syncAll(true).then(function(){ flushQueue(); });
+}
+
+init();
+})();
+</script>
+</body>
+</html>
